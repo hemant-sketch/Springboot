@@ -1,4 +1,4 @@
-package org.chaiaurcode.springdatajpademo.entities;
+package org.example.springdatajpademo.entities;
 
 
 import jakarta.persistence.*;
@@ -16,7 +16,7 @@ public class Order {
 
     private String productName;
 
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
 

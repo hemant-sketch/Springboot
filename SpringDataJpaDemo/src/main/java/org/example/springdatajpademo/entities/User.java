@@ -1,4 +1,4 @@
-package org.chaiaurcode.springdatajpademo.entities;
+package org.example.springdatajpademo.entities;
 
 import jakarta.persistence.*;
 import lombok.Getter;
