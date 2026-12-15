@@ -28,6 +28,4 @@ public class AuthController {
     public ResponseEntity<LoginResponseDto> loginUser(@RequestBody LoginDto loginDto) {
         return ResponseEntity.status(HttpStatus.OK).body(authService.loginUser(loginDto));
     }
-
-//    @Post
  }

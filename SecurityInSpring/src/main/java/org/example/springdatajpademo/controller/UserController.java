@@ -14,42 +14,52 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/api/users")
+@RequestMapping("/api/v1/users")
 public class UserController {
     private final UserService userService;
 
-    @GetMapping
-    public List<UserDto> getAllUsers() {
-        return userService.getAllUsers();
+    // User -> own profile
+    @GetMapping("/me")
+    public ResponseEntity<UserDto> getMe() { return ResponseEntity.ok(userService.getCurrentUser());}
+
+    @PutMapping("/me")
+    public ResponseEntity<UserDto> updateMe(@RequestBody CreateUserDto createUserDto) {
+        return ResponseEntity.ok(userService.updateCurrentUser(createUserDto));
     }
 
+
+    // Admin -> all users
+    @GetMapping
+    public List<UserDto> getUsers() {
+        return userService.getUsers();
+    }
+
+    // Admin -> specific user
     @GetMapping("/{id}")
-    public ResponseEntity<UserDto> getUserById(@PathVariable Long id) {
-        // return ResponseEntity.status(HttpStatus.OK).body(userService.getUserById(id));
+    public ResponseEntity<UserDto> getUser(@PathVariable Long id) {
         return ResponseEntity.ok(userService.getUserById(id));
     }
 
-//    @PostMapping
-//    public ResponseEntity<UserDto> createUser(@Valid @RequestBody CreateUserDto createUserDto) {
-//        return ResponseEntity.status(201).body(userService.saveUser(createUserDto));
-//    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<UserDto> updateUser(@RequestBody CreateUserDto updateUserDto, @PathVariable Long id) {
-        return ResponseEntity.status(201).body(userService.updateUser(updateUserDto, id));
-    }
-
+    // Admin -> delete
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id){
         userService.deleteUserById(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/{id}")
-    public ResponseEntity<UserDto> patchUser(@RequestBody CreateUserDto patchUserDto, @PathVariable Long id) {
-//        userService.patchUser(patchUserDto, id);
-        return ResponseEntity.status(201).body(userService.patchUser(patchUserDto, id));
-    }
+
+//    @PutMapping("/{id}")
+//    public ResponseEntity<UserDto> updateUser(@RequestBody CreateUserDto updateUserDto, @PathVariable Long id) {
+//        return ResponseEntity.status(201).body(userService.updateUser(updateUserDto, id));
+//    }
+//
+//
+//
+//    @PatchMapping("/{id}")
+//    public ResponseEntity<UserDto> patchUser(@RequestBody CreateUserDto patchUserDto, @PathVariable Long id) {
+////        userService.patchUser(patchUserDto, id);
+//        return ResponseEntity.status(201).body(userService.patchUser(patchUserDto, id));
+//    }
 
 
 }

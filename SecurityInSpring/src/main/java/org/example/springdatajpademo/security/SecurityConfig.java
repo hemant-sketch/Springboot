@@ -44,10 +44,24 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth ->
+
                         auth.requestMatchers("/api/v1/auth/**").permitAll()
-                                .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
-                                .requestMatchers("/api/users/*/orders/**").hasAnyRole("ADMIN", "USER")
-                                .requestMatchers("/api/users/**").hasRole("ADMIN")
+
+                                // User
+                                .requestMatchers("/api/v1/users/me").hasRole("USER")
+
+                                // Admin
+                                .requestMatchers("/api/v1/users/**").hasRole("ADMIN")
+
+                                // Order User
+                                .requestMatchers(HttpMethod.POST, "/api/v1/orders").hasRole("USER")
+                                .requestMatchers("/api/v1/orders/my/**").hasRole("USER")
+
+                                // Orders Admin
+                                .requestMatchers(HttpMethod.GET, "/api/v1/orders").hasRole("ADMIN")
+                                .requestMatchers("/api/v1/orders/user/**").hasRole("ADMIN")
+                                .requestMatchers(HttpMethod.DELETE , "/api/v1/orders/**").hasRole("ADMIN")
+
                                 .anyRequest()
                                 .authenticated())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
